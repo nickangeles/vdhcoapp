@@ -134,7 +134,10 @@ rpc.listen({
 			delete options.method;
 		}
 		options = options || {};
-		options.headers = GotHeaders(options.headers);	
+		options.headers = GotHeaders(options.headers);
+		if (!Object.keys(options.headers).some(h => h.toLowerCase() === 'user-agent')) {
+			options.headers['User-Agent'] = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36';
+		}
 		options.proxy = GotProxy(options.proxy);
 		return new Promise((resolve, reject) => {
 			var id = ++currentIndex;
@@ -166,6 +169,9 @@ rpc.listen({
 				running: true
 			}
 		options.headers = GotHeaders(options.headers);
+		if (!Object.keys(options.headers).some(h => h.toLowerCase() === 'user-agent')) {
+			options.headers['User-Agent'] = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36';
+		}
 		options.proxy = GotProxy(options.proxy);
 		got.stream(url,options)
 			.on('error',(err)=>{
